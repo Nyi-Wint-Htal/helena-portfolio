@@ -35,6 +35,14 @@ export default function App() {
   useReveal();
 
   useEffect(() => setWebgl(hasWebGL()), []);
+  // the page renders client-side, so jump to a #section in the URL ourselves
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const go = () => document.getElementById(id)?.scrollIntoView({ behavior: "instant" as ScrollBehavior });
+    requestAnimationFrame(go);
+    document.fonts?.ready.then(go);
+  }, []);
   useEffect(() => {
     document.documentElement.classList.toggle("no-webgl", webgl === false);
   }, [webgl]);

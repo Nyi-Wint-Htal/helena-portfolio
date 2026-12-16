@@ -86,7 +86,7 @@
     transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
   transition-delay: calc(var(--d, 0) * 90ms);
 }
-.js [data-reveal].is-in {
+.js [data-reveal][data-in] {
   opacity: 1;
   transform: none;
 }
@@ -171,5 +171,12 @@
 }
 /* Without WebGL only the hero keeps its (static SVG) figure */
 .no-webgl .figure-wrap:not(.figure-hero) {
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
   display: none;
 }

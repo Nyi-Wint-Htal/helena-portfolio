@@ -46,7 +46,7 @@ Everything lives in **`src/content.ts`**:
 
 - Respects `prefers-reduced-motion` (no drift, no eased morphs, no load animations).
 - Without WebGL a static SVG figure is shown instead.
-- Social share image: `public/og-image.png`. After deploying, consider making `og:image` in `index.html` an absolute URL.
+- Social share image: `public/og-image.png`. Its absolute URL in `index.html` points to https://helena-portfolio-ten.vercel.app; update it if the domain changes.
 
 ## Deploy
 

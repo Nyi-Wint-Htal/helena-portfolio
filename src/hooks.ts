@@ -54,19 +54,20 @@ export function useActiveSection() {
   return active;
 }
 
-/** Adds .is-in to [data-reveal] elements as they enter the viewport. */
+/** Marks [data-reveal] elements with data-in as they enter the viewport. */
 export function useReveal() {
   useEffect(() => {
     const els = document.querySelectorAll<HTMLElement>("[data-reveal]");
     if (!("IntersectionObserver" in window)) {
-      els.forEach((el) => el.classList.add("is-in"));
+      els.forEach((el) => el.setAttribute("data-in", ""));
       return;
     }
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) => {
           if (e.isIntersecting) {
-            e.target.classList.add("is-in");
+            // an attribute, not a class: React re-renders overwrite className
+            e.target.setAttribute("data-in", "");
             io.unobserve(e.target);
           }
         }),
