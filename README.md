@@ -1,9 +1,18 @@
 # Shwe Yamin Oo (Helena): portfolio
 
-A personal portfolio built around one idea: **Raw data → Explore → Pattern → Insight.**
-A single WebGL point field stays behind the page and reorganises as you scroll: an
-unsorted cloud (hero), a lattice (about), clusters (skills, work), a fitted surface
-(experience, education) and finally one clear line (contact).
+A personal portfolio built around one idea: **Raw data → Stored → Queried → Pattern → Insight.**
+Each section has a framed figure (`src/components/Figure.tsx`). A single WebGL canvas draws
+the point field only inside those frames, so it never overlaps text. As a frame scrolls
+into view, the points rearrange from the previous figure's shape into its own:
+
+| Fig. | Section | Formation |
+| --- | --- | --- |
+| 01 | Hero | Raw, unsorted cloud |
+| 02 | About | A database: three stacked disks of records |
+| 03 | Skills | A table; rows matching a query light up |
+| 04 | Work | Clusters |
+| 05 | Experience | A fitted surface |
+| 06 | Contact | One clear line |
 
 ## Stack
 
@@ -37,7 +46,6 @@ Everything lives in **`src/content.ts`**:
 
 - Respects `prefers-reduced-motion` (no drift, no eased morphs, no load animations).
 - Without WebGL a static SVG figure is shown instead.
-- On phones the field is strong only in the hero and contact sections and stays faint behind text elsewhere.
 - Social share image: `public/og-image.png`. After deploying, consider making `og:image` in `index.html` an absolute URL.
 
 ## Deploy

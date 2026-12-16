@@ -14,8 +14,8 @@ export default function Certificates() {
             Verified coursework
           </h2>
           <p className="mt-4 max-w-[52ch] text-ink/75" data-reveal>
-            Online courses and a guided project completed through Coursera. Each one links to its official
-            verification page.
+            Online courses and a guided project completed through Coursera. Each one links to its official verification
+            page.
           </p>
 
           <ol className="mt-12 border-b border-ink">
@@ -31,7 +31,9 @@ export default function Certificates() {
                 <article className="grid gap-4 py-6 sm:grid-cols-[3rem_1fr] lg:px-3">
                   <p className="label pt-2 text-mute tabular-nums">0{i + 1}</p>
                   <div>
-                    <h3 className="text-[1.5rem] font-medium leading-tight tracking-tight sm:text-[1.85rem]">{c.title}</h3>
+                    <h3 className="text-[1.5rem] font-medium leading-tight tracking-tight sm:text-[1.85rem]">
+                      {c.title}
+                    </h3>
                     <dl className="label mt-3 flex flex-wrap gap-x-6 gap-y-1 text-mute">
                       <div className="flex gap-1.5">
                         <dt className="sr-only">Issuer</dt>
@@ -77,7 +79,12 @@ export default function Certificates() {
 
         <div className="hidden lg:col-span-5 lg:block">
           <figure className="sticky top-28" data-reveal>
-            <a href={current.pdf} target="_blank" rel="noopener" className="group block bg-white p-3 shadow-[0_30px_60px_-30px_rgba(17,19,21,0.35)]">
+            <a
+              href={current.pdf}
+              target="_blank"
+              rel="noopener"
+              className="group block bg-white p-3 shadow-[0_30px_60px_-30px_rgba(17,19,21,0.35)]"
+            >
               <img
                 key={current.preview}
                 src={current.preview}
@@ -90,7 +97,9 @@ export default function Certificates() {
             </a>
             <figcaption className="label mt-3 flex justify-between text-mute">
               <span>Preview · {current.title}</span>
-              <span>0{active + 1}/0{certificates.length}</span>
+              <span>
+                0{active + 1}/0{certificates.length}
+              </span>
             </figcaption>
           </figure>
         </div>

@@ -30,15 +30,16 @@ export default function Header() {
 
   return (
     <>
-      <a
-        href="#main"
-        className="sr-only-focusable fixed left-4 top-4 z-[70] bg-ink px-4 py-2 text-sm text-white"
-      >
+      <a href="#main" className="sr-only-focusable fixed left-4 top-4 z-[70] bg-ink px-4 py-2 text-sm text-white">
         Skip to content
       </a>
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50 text-white mix-blend-difference">
         <div className="mx-auto flex max-w-[1500px] items-start justify-between px-5 pt-5 sm:px-8 lg:px-12">
-          <a href="#top" className="pointer-events-auto flex items-baseline gap-2" aria-label="Shwe Yamin Oo, back to top">
+          <a
+            href="#top"
+            className="pointer-events-auto flex items-baseline gap-2"
+            aria-label="Shwe Yamin Oo, back to top"
+          >
             <span className="text-[15px] font-semibold tracking-tight">Shwe Yamin Oo</span>
             <span className="font-serif text-[17px] italic opacity-80">Helena</span>
           </a>

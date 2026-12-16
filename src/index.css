@@ -150,3 +150,26 @@
     animation: none;
   }
 }
+
+/* Crop marks around figure boxes: an instrument viewport, not a card */
+.crop {
+  --c: color-mix(in srgb, var(--color-ink) 40%, transparent);
+  --l: 12px;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--l) 1px,
+    linear-gradient(var(--c), var(--c)) top left / 1px var(--l),
+    linear-gradient(var(--c), var(--c)) top right / var(--l) 1px,
+    linear-gradient(var(--c), var(--c)) top right / 1px var(--l),
+    linear-gradient(var(--c), var(--c)) bottom left / var(--l) 1px,
+    linear-gradient(var(--c), var(--c)) bottom left / 1px var(--l),
+    linear-gradient(var(--c), var(--c)) bottom right / var(--l) 1px,
+    linear-gradient(var(--c), var(--c)) bottom right / 1px var(--l);
+  background-repeat: no-repeat;
+}
+.crop-dark {
+  --c: color-mix(in srgb, white 35%, transparent);
+}
+/* Without WebGL only the hero keeps its (static SVG) figure */
+.no-webgl .figure-wrap:not(.figure-hero) {
+  display: none;
+}

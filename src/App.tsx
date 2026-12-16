@@ -10,7 +10,7 @@ import Education from "./components/Education";
 import Certificates from "./components/Certificates";
 import Contact from "./components/Contact";
 import FieldFallback from "./components/FieldFallback";
-import { hasWebGL, useMediaQuery, usePrefersReducedMotion, useReveal, useSectionProgress } from "./hooks";
+import { hasWebGL, useActiveSection, useMediaQuery, usePrefersReducedMotion, useReveal } from "./hooks";
 
 const DataField = lazy(() => import("./three/DataField"));
 
@@ -28,13 +28,16 @@ class FieldBoundary extends Component<{ children: ReactNode; onError: () => void
 }
 
 export default function App() {
-  const active = useSectionProgress();
+  const active = useActiveSection();
   const reducedMotion = usePrefersReducedMotion();
   const mobile = useMediaQuery("(max-width: 1023px)");
   const [webgl, setWebgl] = useState<boolean | null>(null);
   useReveal();
 
   useEffect(() => setWebgl(hasWebGL()), []);
+  useEffect(() => {
+    document.documentElement.classList.toggle("no-webgl", webgl === false);
+  }, [webgl]);
   const onFail = useCallback(() => setWebgl(false), []);
 
   return (

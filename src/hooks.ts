@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { fieldStore } from "./three/fieldStore";
 
 export function useMediaQuery(query: string) {
   const [matches, setMatches] = useState(() =>
@@ -26,58 +25,30 @@ export function hasWebGL(): boolean {
   }
 }
 
-const smoothstep = (a: number, b: number, x: number) => {
-  const t = Math.min(Math.max((x - a) / (b - a), 0), 1);
-  return t * t * (3 - 2 * t);
-};
-
-/**
- * Tracks which [data-section] the middle of the viewport is in, writes a
- * continuous progress value to fieldStore, and returns the active index.
- */
-export function useSectionProgress() {
+/** Returns the index of the [data-section] that the middle of the viewport is in. */
+export function useActiveSection() {
   const [active, setActive] = useState(0);
   useEffect(() => {
     let frame = 0;
-    let last = -1;
     const update = () => {
       frame = 0;
-      const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-section]"));
       const mid = window.innerHeight * 0.5;
-      let progress = 0;
       let index = 0;
-      sections.forEach((el, i) => {
-        const r = el.getBoundingClientRect();
-        if (r.top <= mid) {
-          index = i;
-          const f = (mid - r.top) / Math.max(r.height, 1);
-          // hold each formation, then morph during the last part of the section
-          progress = i + (i < sections.length - 1 ? smoothstep(0.55, 1.0, f) : 0);
-        }
+      document.querySelectorAll<HTMLElement>("[data-section]").forEach((el, i) => {
+        if (el.getBoundingClientRect().top <= mid) index = i;
       });
-      fieldStore.progress = progress;
-      if (index !== last) {
-        last = index;
-        setActive(index);
-      }
+      setActive(index);
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
-    const onPointer = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-      fieldStore.pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
-      fieldStore.pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
-    };
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
-    window.addEventListener("pointermove", onPointer, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
-      window.removeEventListener("pointermove", onPointer);
     };
   }, []);
   return active;

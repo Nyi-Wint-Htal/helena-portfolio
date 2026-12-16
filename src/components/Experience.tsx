@@ -1,10 +1,11 @@
 import { experience } from "../content";
 import Section, { SectionTag } from "./Section";
+import Figure from "./Figure";
 
 export default function Experience() {
   return (
     <Section id="experience" label="Experience" className="py-28 lg:py-40">
-      <div className="grid lg:grid-cols-12">
+      <div className="grid gap-y-14 lg:grid-cols-12 lg:gap-x-10">
         <div className="lg:col-span-7">
           <SectionTag index="04" title="Experience" />
           {experience.map((e) => (
@@ -15,7 +16,10 @@ export default function Experience() {
                   <time>{e.start}</time> – {e.end}
                 </span>
               </div>
-              <h2 className="mt-6 text-[5.5rem] font-medium leading-[0.85] tracking-[-0.05em] sm:text-[9rem] lg:text-[12rem]" data-reveal>
+              <h2
+                className="mt-6 text-[5.5rem] font-medium leading-[0.85] tracking-[-0.05em] sm:text-[9rem] lg:text-[12rem]"
+                data-reveal
+              >
                 {e.role}
               </h2>
               <p className="mt-4 font-serif text-[1.9rem] italic leading-tight sm:text-[2.4rem]" data-reveal>
@@ -27,7 +31,9 @@ export default function Experience() {
               {e.responsibilities.length > 0 && (
                 <ul className="mt-6 max-w-[56ch] space-y-2" data-reveal>
                   {e.responsibilities.map((r) => (
-                    <li key={r} className="hairline border-t pt-2">{r}</li>
+                    <li key={r} className="hairline border-t pt-2">
+                      {r}
+                    </li>
                   ))}
                 </ul>
               )}
@@ -37,7 +43,10 @@ export default function Experience() {
                 <div className="relative h-6">
                   <span className="absolute left-0 top-1/2 h-3 w-3 -translate-y-1/2 rounded-full bg-ink" />
                   <span className="absolute left-3 right-0 top-1/2 border-t border-ink" style={{ right: "35%" }} />
-                  <span className="absolute right-0 top-1/2 border-t border-dashed border-ink/40" style={{ left: "65%" }} />
+                  <span
+                    className="absolute right-0 top-1/2 border-t border-dashed border-ink/40"
+                    style={{ left: "65%" }}
+                  />
                 </div>
                 <div className="label mt-1 flex justify-between text-mute">
                   <span>{e.start}</span>
@@ -47,6 +56,7 @@ export default function Experience() {
             </article>
           ))}
         </div>
+        <Figure index={4} className="self-center lg:col-span-5" boxClassName="h-[32svh] min-h-[230px] lg:h-[58svh]" />
       </div>
     </Section>
   );

@@ -15,12 +15,7 @@ type Props = {
  */
 export default function Section({ id, label, dark, className = "", children }: Props) {
   return (
-    <section
-      id={id}
-      data-section
-      aria-label={label}
-      className={`relative ${dark ? "on-dark text-white" : ""}`}
-    >
+    <section id={id} data-section aria-label={label} className={`relative ${dark ? "on-dark text-white" : ""}`}>
       {dark && <div aria-hidden className="absolute inset-0 z-0 bg-ink" />}
       <div className={`relative z-[2] mx-auto w-full max-w-[1500px] px-5 sm:px-8 lg:px-12 ${className}`}>
         {children}

@@ -7,7 +7,10 @@ export default function Education() {
       <div className="grid gap-y-10 lg:grid-cols-12">
         <div className="lg:col-span-6 lg:col-start-7">
           <SectionTag index="05" title="Education" />
-          <h2 className="mt-8 text-[2.6rem] font-medium leading-[0.95] tracking-[-0.035em] sm:text-[3.6rem]" data-reveal>
+          <h2
+            className="mt-8 text-[2.6rem] font-medium leading-[0.95] tracking-[-0.035em] sm:text-[3.6rem]"
+            data-reveal
+          >
             {education.institution}
           </h2>
           <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-6" data-reveal>

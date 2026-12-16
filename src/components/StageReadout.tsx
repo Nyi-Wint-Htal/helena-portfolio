@@ -1,7 +1,7 @@
 import { stages } from "../content";
 
 /** Which pipeline stage each section belongs to, in page order. */
-const sectionStage = [0, 1, 2, 2, 2, 2, 2, 3];
+const sectionStage = [0, 1, 1, 2, 2, 2, 2, 3];
 
 export default function StageReadout({ active }: { active: number }) {
   const stage = sectionStage[Math.min(active, sectionStage.length - 1)];
