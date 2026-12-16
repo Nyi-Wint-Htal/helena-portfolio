@@ -140,14 +140,14 @@ export default function Certificates() {
             aria-roledescription="carousel"
             aria-label="Certificates. Use the arrow keys or swipe to move between them."
             onKeyDown={onKeyDown}
-            className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain"
+            className="no-scrollbar relative flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain"
           >
             {certificates.map((c, i) => (
               <article
                 key={c.verifyUrl}
                 aria-roledescription="slide"
                 aria-label={`${i + 1} of ${total}: ${c.title}`}
-                className="w-full shrink-0 snap-center snap-always"
+                className="relative w-full shrink-0 snap-center snap-always"
               >
                 <a
                   href={c.pdf}

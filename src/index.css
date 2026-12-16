@@ -20,6 +20,8 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
+    /* safety net: never allow sideways page scroll (clip keeps sticky working) */
+    overflow-x: clip;
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "tnum" 0;
     -webkit-font-smoothing: antialiased;
