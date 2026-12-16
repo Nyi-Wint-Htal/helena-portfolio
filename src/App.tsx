@@ -9,7 +9,7 @@ import Experience from "./components/Experience";
 import Education from "./components/Education";
 import Certificates from "./components/Certificates";
 import Contact from "./components/Contact";
-import HeroPortrait from "./portrait/HeroPortrait";
+import HeroPhoto from "./components/HeroPhoto";
 import { hasWebGL, useActiveSection, useMediaQuery, usePrefersReducedMotion, useReveal } from "./hooks";
 
 const DataField = lazy(() => import("./three/DataField"));
@@ -60,7 +60,7 @@ export default function App() {
       )}
       <StageReadout active={active} />
       <main id="main">
-        <Hero portrait={<HeroPortrait webgl={webgl} mobile={mobile} reducedMotion={reducedMotion} />} />
+        <Hero portrait={<HeroPhoto reducedMotion={reducedMotion} />} />
         <About />
         <Skills />
         <Work />

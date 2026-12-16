@@ -17,7 +17,7 @@ export default function Hero({ portrait }: { portrait: React.ReactNode }) {
         <Figure
           index={0}
           field={false}
-          caption="Rebuilt in 3D from one photo"
+          caption="Shwe Yamin Oo, Rangsit University"
           className="figure-hero flex flex-col lg:order-2 lg:col-span-6"
           boxClassName="h-[48svh] min-h-[340px] lg:h-auto lg:min-h-[60svh] lg:flex-1"
         >
