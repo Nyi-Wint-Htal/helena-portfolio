@@ -9,7 +9,7 @@ import Experience from "./components/Experience";
 import Education from "./components/Education";
 import Certificates from "./components/Certificates";
 import Contact from "./components/Contact";
-import FieldFallback from "./components/FieldFallback";
+import HeroPortrait from "./portrait/HeroPortrait";
 import { hasWebGL, useActiveSection, useMediaQuery, usePrefersReducedMotion, useReveal } from "./hooks";
 
 const DataField = lazy(() => import("./three/DataField"));
@@ -60,7 +60,7 @@ export default function App() {
       )}
       <StageReadout active={active} />
       <main id="main">
-        <Hero fallback={webgl === false ? <FieldFallback /> : undefined} />
+        <Hero portrait={<HeroPortrait webgl={webgl} mobile={mobile} reducedMotion={reducedMotion} />} />
         <About />
         <Skills />
         <Work />

@@ -3,7 +3,7 @@ import Section from "./Section";
 import { CvLink } from "./CvLink";
 import Figure from "./Figure";
 
-export default function Hero({ fallback }: { fallback?: React.ReactNode }) {
+export default function Hero({ portrait }: { portrait: React.ReactNode }) {
   return (
     <Section id="top" label="Introduction" className="flex min-h-[100svh] flex-col pb-6 pt-20 sm:pt-24">
       <div className="label grid grid-cols-2 gap-y-1 text-mute sm:grid-cols-4 lg:grid-cols-12" data-hero>
@@ -16,10 +16,12 @@ export default function Hero({ fallback }: { fallback?: React.ReactNode }) {
       <div className="mt-6 grid flex-1 gap-8 lg:mt-8 lg:grid-cols-12 lg:gap-10">
         <Figure
           index={0}
+          field={false}
+          caption="Rebuilt in 3D from one photo"
           className="figure-hero flex flex-col lg:order-2 lg:col-span-6"
-          boxClassName="h-[30svh] lg:h-auto lg:min-h-[52svh] lg:flex-1"
+          boxClassName="h-[48svh] min-h-[340px] lg:h-auto lg:min-h-[60svh] lg:flex-1"
         >
-          {fallback}
+          {portrait}
         </Figure>
         <div className="flex flex-col justify-end lg:order-1 lg:col-span-6">
           <h1 className="relative mt-4 font-medium lg:mt-6 leading-[0.84] tracking-[-0.045em] [font-stretch:76%]">

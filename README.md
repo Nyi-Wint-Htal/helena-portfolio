@@ -7,12 +7,27 @@ into view, the points rearrange from the previous figure's shape into its own:
 
 | Fig. | Section | Formation |
 | --- | --- | --- |
-| 01 | Hero | Raw, unsorted cloud |
+| 01 | Hero | 3D portrait (see below); the raw cloud is formation 0 for the database to morph from |
 | 02 | About | A database: three stacked disks of records |
 | 03 | Skills | A table; rows matching a query light up |
 | 04 | Work | Clusters |
 | 05 | Experience | A fitted surface |
 | 06 | Contact | One clear line |
+
+## Hero portrait
+
+`src/portrait/heroPortrait.ts` renders Helena's photo as a depth relief: a
+background-removed cut-out (`public/portrait/helena-color-*.webp`) displaced by
+a packed map (`helena-data-*.png`: R = depth, G = distance from the edge,
+B = mask). Depth comes from a monocular depth model, then cleaned up: the
+model's top-to-bottom slope was removed, deep pits filled, noise smoothed,
+and depth extended past the outline so edges don't smear. Mouse tilt is capped
+at about ±17°, where that depth holds up.
+
+The intro: raw data points converge onto her shape, the surface resolves cell
+by cell outward from the face, and the figure swells into depth while turning
+to face the viewer. Reduced motion shows the finished portrait; without WebGL
+the plain cut-out photo is shown.
 
 ## Stack
 

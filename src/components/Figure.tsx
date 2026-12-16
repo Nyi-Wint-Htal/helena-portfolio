@@ -15,6 +15,9 @@ type Props = {
   className?: string;
   boxClassName?: string;
   dark?: boolean;
+  /** false: the box has its own content, the shared point field skips it */
+  field?: boolean;
+  caption?: string;
   children?: ReactNode;
 };
 
@@ -22,15 +25,15 @@ type Props = {
  * A framed, empty area that the WebGL field draws into. Nothing else is ever
  * placed inside the box, so the points cannot overlap text.
  */
-export default function Figure({ index, className = "", boxClassName = "", dark, children }: Props) {
+export default function Figure({ index, className = "", boxClassName = "", dark, field = true, caption, children }: Props) {
   return (
     <div className={`figure-wrap ${className}`} aria-hidden>
-      <div data-figure={index} className={`crop relative ${dark ? "crop-dark" : ""} ${boxClassName}`}>
+      <div data-figure={field ? index : undefined} className={`crop relative ${dark ? "crop-dark" : ""} ${boxClassName}`}>
         {children}
       </div>
       <p className={`label mt-3 flex justify-between gap-4 ${dark ? "text-white/45" : "text-mute"}`}>
         <span>Fig. 0{index + 1}</span>
-        <span className="text-right">{figureCaptions[index]}</span>
+        <span className="text-right">{caption ?? figureCaptions[index]}</span>
       </p>
     </div>
   );
